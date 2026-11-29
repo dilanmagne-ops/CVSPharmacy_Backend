@@ -57,6 +57,7 @@ namespace CVSPharmacy_Backend
             builder.Services.AddAutoMapper(typeof(ProductoProfile).Assembly);
             #endregion
             #region Registrar Validadores
+            builder.Services.AddScoped<LoteFefoQueryFiltersValidator>();
             builder.Services.AddScoped<GuardarProductoDtoValidator>();
             builder.Services.AddScoped<GuardarProveedorDtoValidator>();
             builder.Services.AddScoped<CambiarEstadoProductoDtoValidator>();

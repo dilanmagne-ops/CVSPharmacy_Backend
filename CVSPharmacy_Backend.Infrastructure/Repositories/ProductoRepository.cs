@@ -1,3 +1,4 @@
+using CVSPharmacy_Backend.Core.CustomEntities;
 using CVSPharmacy_Backend.Core.Entities;
 using CVSPharmacy_Backend.Core.Interfaces;
 using CVSPharmacy_Backend.Infrastructure.Data;
@@ -9,10 +10,19 @@ namespace CVSPharmacy_Backend.Infrastructure.Repositories
     {
         private readonly FarmaciaDbContext _farmaciaDbContext;
 
-        public ProductoRepository(FarmaciaDbContext farmaciaDbContext) : base(farmaciaDbContext)
+        private readonly IDapperContext _dapper;
+
+        public ProductoRepository(FarmaciaDbContext farmaciaDbContext, IDapperContext dapper) : base(farmaciaDbContext)
         {
+            _dapper = dapper;
             _farmaciaDbContext = farmaciaDbContext;
         }
+
+        public Task<bool> ExisteAsync(int id) =>
+            _entities.AnyAsync(p => p.Id == id);
+
+        public Task<IEnumerable<LoteFefo>> GetLotesVigentesAsync(int productoId, DateTime hoy) =>
+            _dapper.QueryAsync<LoteFefo>(Queries.Lotes.VigentesPorProducto, new { productoId, hoy });
 
         public override async Task<IEnumerable<Producto>> GetAll()
         {

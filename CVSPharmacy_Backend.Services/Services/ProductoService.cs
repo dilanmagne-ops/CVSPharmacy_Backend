@@ -1,3 +1,4 @@
+using CVSPharmacy_Backend.Core.CustomEntities;
 using System.Net;
 using CVSPharmacy_Backend.Core.Entities;
 using CVSPharmacy_Backend.Core.Exceptions;
@@ -29,6 +30,29 @@ public class ProductoService(IUnitOfWork unitOfWork) : IProductoService
     public async Task<Producto> GetProductoByIdAsync(int id)
     {
         return await Productos.GetById(id) ?? throw ProductoNoEncontrado();
+    }
+
+    public async Task<IEnumerable<LoteFefo>> GetLotesFefoAsync(int id, LoteFefoQueryFilters filters)
+    {
+        if (!await Productos.ExisteAsync(id))
+            throw ProductoNoEncontrado();
+
+        var lotes = (await Productos.GetLotesVigentesAsync(id, DateTime.Today)).ToList();
+        if (filters.Cantidad is int cantidad)
+        {
+            int restante = cantidad;
+            foreach (var lote in lotes)
+            {
+                int asignada = Math.Min(restante, lote.CantidadDisponible);
+                lote.CantidadAsignada = asignada;
+                restante -= asignada;
+            }
+
+            if (restante > 0)
+                throw new BusinessException("Stock vigente insuficiente.", HttpStatusCode.UnprocessableEntity,
+                    new { productoId = id, solicitado = cantidad, disponible = cantidad - restante });
+        }
+        return lotes;
     }
 
     public Task<IEnumerable<Producto>> GetProductosStockCriticoAsync()

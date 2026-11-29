@@ -1,4 +1,5 @@
-﻿using AutoMapper;
+using CVSPharmacy_Backend.Core.CustomEntities;
+using AutoMapper;
 using CVSPharmacy_Backend.Core.Dtos.Producto;
 using CVSPharmacy_Backend.Core.Entities;
 
@@ -8,6 +9,10 @@ namespace CVSPharmacy_Backend.Infrastructure.Mappings
     {
         public ProductoProfile()
         {
+            CreateMap<LoteFefo, LoteFefoDto>()
+                .ForMember(d => d.FechaVencimiento,
+                    opt => opt.MapFrom(l => DateOnly.FromDateTime(l.FechaVencimiento)));
+
             // Entidad -> DTO de lectura
             //Utilizacion Consultas GET
             CreateMap<Producto, ProductoDto>()
