@@ -4,6 +4,7 @@ namespace CVSPharmacy_Backend.Core.Interfaces;
 
 public interface IUnitOfWork
 {
+    ISalidaRepository SalidaRepository { get; }
     IProductoRepository ProductoRepository { get; }
     IReportesRepository ReportesRepository { get; }
     IProveedorRepository ProveedorRepository { get; }

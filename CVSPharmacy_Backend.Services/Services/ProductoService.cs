@@ -39,19 +39,8 @@ public class ProductoService(IUnitOfWork unitOfWork) : IProductoService
 
         var lotes = (await Productos.GetLotesVigentesAsync(id, DateTime.Today)).ToList();
         if (filters.Cantidad is int cantidad)
-        {
-            int restante = cantidad;
-            foreach (var lote in lotes)
-            {
-                int asignada = Math.Min(restante, lote.CantidadDisponible);
-                lote.CantidadAsignada = asignada;
-                restante -= asignada;
-            }
-
-            if (restante > 0)
-                throw new BusinessException("Stock vigente insuficiente.", HttpStatusCode.UnprocessableEntity,
-                    new { productoId = id, solicitado = cantidad, disponible = cantidad - restante });
-        }
+            AsignacionFefo.Distribuir(lotes, id, cantidad, l => l.CantidadDisponible,
+                (lote, asignada) => lote.CantidadAsignada = asignada);
         return lotes;
     }
 

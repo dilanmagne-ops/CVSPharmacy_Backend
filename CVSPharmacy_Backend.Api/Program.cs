@@ -15,6 +15,7 @@ using CVSPharmacy_Backend.Services.Interfaces;
 using CVSPharmacy_Backend.Api.Filters;
 using CVSPharmacy_Backend.Services.Validators.OrdenCompra;
 using CVSPharmacy_Backend.Services.Validators.Recepcion;
+using CVSPharmacy_Backend.Services.Validators.Salida;
 namespace CVSPharmacy_Backend
 {
     public class Program
@@ -50,6 +51,9 @@ namespace CVSPharmacy_Backend
             builder.Services.AddScoped<IProveedorService, ProveedorService>();
             builder.Services.AddScoped<IOrdenCompraRepository, OrdenCompraRepository>();
             builder.Services.AddScoped<IOrdenCompraService, OrdenCompraService>();
+            builder.Services.AddScoped<ISalidaRepository, SalidaRepository>();
+            builder.Services.AddScoped<ISalidaService, SalidaService>();
+            builder.Services.AddScoped<RegistrarSalidaValidator>();
             builder.Services.AddScoped<IRecepcionRepository, RecepcionRepository>();
             builder.Services.AddScoped<IRecepcionService, RecepcionService>();
             #endregion
