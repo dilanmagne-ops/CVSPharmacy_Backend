@@ -6,7 +6,7 @@ using CVSPharmacy_Backend.Core.Entities;
 using CVSPharmacy_Backend.Core.QueryFilters;
 using CVSPharmacy_Backend.Services.Validators.Recepcion;
 using CVSPharmacy_Backend.Api.Response;
-using CVSPharmacy_Backend.Core.Dtos.Recepcion;
+using CVSPharmacy_Backend.Core.DTOs.Recepcion;
 using CVSPharmacy_Backend.Core.Exceptions;
 using CVSPharmacy_Backend.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;

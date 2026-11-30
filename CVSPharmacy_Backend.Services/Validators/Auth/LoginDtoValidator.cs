@@ -1,4 +1,4 @@
-using CVSPharmacy_Backend.Core.Dtos.Auth;
+using CVSPharmacy_Backend.Core.DTOs.Auth;
 using FluentValidation;
 
 namespace CVSPharmacy_Backend.Services.Validators.Auth;

@@ -1,4 +1,4 @@
-namespace CVSPharmacy_Backend.Core.Dtos.Recepcion;
+namespace CVSPharmacy_Backend.Core.DTOs.Recepcion;
 
 public class RecepcionDto
 {

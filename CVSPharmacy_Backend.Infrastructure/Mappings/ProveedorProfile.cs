@@ -1,5 +1,5 @@
 using AutoMapper;
-using CVSPharmacy_Backend.Core.Dtos.Proveedor;
+using CVSPharmacy_Backend.Core.DTOs.Proveedor;
 using CVSPharmacy_Backend.Core.Entities;
 
 namespace CVSPharmacy_Backend.Infrastructure.Mappings;

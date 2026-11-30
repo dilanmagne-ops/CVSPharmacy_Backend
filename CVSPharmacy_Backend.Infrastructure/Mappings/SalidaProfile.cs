@@ -1,6 +1,6 @@
 using AutoMapper;
 using CVSPharmacy_Backend.Core.CustomEntities;
-using CVSPharmacy_Backend.Core.Dtos.Salida;
+using CVSPharmacy_Backend.Core.DTOs.Salida;
 using CVSPharmacy_Backend.Core.Entities;
 
 namespace CVSPharmacy_Backend.Infrastructure.Mappings;

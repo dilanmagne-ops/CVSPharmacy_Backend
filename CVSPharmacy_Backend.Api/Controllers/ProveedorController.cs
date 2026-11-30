@@ -2,7 +2,7 @@ using CVSPharmacy_Backend.Api.Security;
 using Microsoft.AspNetCore.Authorization;
 using AutoMapper;
 using CVSPharmacy_Backend.Api.Response;
-using CVSPharmacy_Backend.Core.Dtos.Proveedor;
+using CVSPharmacy_Backend.Core.DTOs.Proveedor;
 using CVSPharmacy_Backend.Core.Entities;
 using CVSPharmacy_Backend.Core.Exceptions;
 using CVSPharmacy_Backend.Core.QueryFilters;

@@ -1,4 +1,4 @@
-namespace CVSPharmacy_Backend.Core.Dtos.Producto
+namespace CVSPharmacy_Backend.Core.DTOs.Producto
 {
     //PATCH — Activación o desactivación de productos.
     public class CambiarEstadoProductoDto

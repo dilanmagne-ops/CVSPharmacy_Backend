@@ -2,7 +2,7 @@ using System.Data.Common;
 using CVSPharmacy_Backend.Core.Interfaces;
 using MySqlConnector;
 
-namespace CVSPharmacy_Backend.Infrastructure.Data;
+namespace CVSPharmacy_Backend.Infrastructure.Repositories;
 
 public sealed class DbConnectionFactory(string connectionString) : IDbConnectionFactory
 {

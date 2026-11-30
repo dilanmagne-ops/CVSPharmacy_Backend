@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace CVSPharmacy_Backend.Core.Dtos.OrdenCompra
+namespace CVSPharmacy_Backend.Core.DTOs.OrdenCompra
 {
     public class GuardarOrdenCompraDto
     {

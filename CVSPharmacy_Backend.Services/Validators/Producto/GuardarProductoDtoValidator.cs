@@ -1,5 +1,5 @@
 ﻿using FluentValidation;
-using CVSPharmacy_Backend.Core.Dtos.Producto;
+using CVSPharmacy_Backend.Core.DTOs.Producto;
 
 namespace CVSPharmacy_Backend.Services.Validators.Producto
 {

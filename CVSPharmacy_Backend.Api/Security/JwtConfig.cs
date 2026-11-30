@@ -1,7 +1,7 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Globalization;
 using System.Security.Claims;
-using CVSPharmacy_Backend.Core.Dtos.Auth;
+using CVSPharmacy_Backend.Core.DTOs.Auth;
 using Microsoft.IdentityModel.Tokens;
 
 namespace CVSPharmacy_Backend.Api.Security;

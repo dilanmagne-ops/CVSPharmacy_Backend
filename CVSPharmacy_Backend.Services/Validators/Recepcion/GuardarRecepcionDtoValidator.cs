@@ -1,4 +1,4 @@
-using CVSPharmacy_Backend.Core.Dtos.Recepcion;
+using CVSPharmacy_Backend.Core.DTOs.Recepcion;
 using FluentValidation;
 
 namespace CVSPharmacy_Backend.Services.Validators.Recepcion;

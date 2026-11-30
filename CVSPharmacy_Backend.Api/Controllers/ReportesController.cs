@@ -1,7 +1,7 @@
 using AutoMapper;
 using CVSPharmacy_Backend.Api.Response;
 using CVSPharmacy_Backend.Api.Security;
-using CVSPharmacy_Backend.Core.Dtos.Reporteria;
+using CVSPharmacy_Backend.Core.DTOs.Reporteria;
 using CVSPharmacy_Backend.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
