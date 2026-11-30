@@ -78,7 +78,7 @@ namespace CVSPharmacy_Backend
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
 
-            var jwt = new JwtConfig(builder.Configuration);
+            var jwt = new JwtConfig(builder.Configuration, builder.Environment);
             builder.Services.AddSingleton(jwt);
             builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                 .AddJwtBearer(options =>
