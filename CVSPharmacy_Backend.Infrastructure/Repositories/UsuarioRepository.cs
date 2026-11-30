@@ -1,3 +1,4 @@
+using CVSPharmacy_Backend.Core.Enums;
 using CVSPharmacy_Backend.Core.Entities;
 using CVSPharmacy_Backend.Core.Interfaces;
 using CVSPharmacy_Backend.Infrastructure.Data;
@@ -20,11 +21,11 @@ public sealed class UsuarioRepository(FarmaciaDbContext context) : BaseRepositor
 
     // Todas las mutaciones del CU-02 toman la misma fila antes de leer usuarios.
     public async Task BloquearAdministracionAsync() =>
-        await _context.Roles.FromSqlRaw("SELECT * FROM roles WHERE nombre = 'Administrador' FOR UPDATE")
+        await _context.Roles.FromSqlInterpolated($"SELECT * FROM roles WHERE nombre = {nameof(RoleType.Administrador)} FOR UPDATE")
             .AsNoTracking().ToListAsync();
 
     public Task<bool> ExisteOtroAdministradorActivoAsync(int id) =>
-        _entities.AnyAsync(u => u.Id != id && u.Activo == true && u.Rol.Nombre == "Administrador");
+        _entities.AnyAsync(u => u.Id != id && u.Activo == true && u.Rol.Nombre == nameof(RoleType.Administrador));
 
     public Task<Usuario?> GetPorEmailConRolAsync(string email) =>
         _entities.Include(u => u.Rol).SingleOrDefaultAsync(u => u.Email == email);

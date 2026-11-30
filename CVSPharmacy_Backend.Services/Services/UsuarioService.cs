@@ -1,3 +1,4 @@
+using CVSPharmacy_Backend.Core.Enums;
 using System.Net;
 using CVSPharmacy_Backend.Core.DTOs.Usuario;
 using CVSPharmacy_Backend.Core.Entities;
@@ -47,7 +48,7 @@ public sealed class UsuarioService(IUnitOfWork unidad, IVerificadorPassword pass
         {
             var usuario = await Usuarios.GetById(id) ?? throw NoEncontrado();
             var rol = await ResolverRolAsync(dto.Rol);
-            if (rol.Id != usuario.RolId && rol.Nombre != "Administrador")
+            if (rol.Id != usuario.RolId && rol.Nombre != nameof(RoleType.Administrador))
                 await ProtegerUltimoAdministradorAsync(usuario);
             usuario.NombreCompleto = dto.NombreCompleto.Trim();
             usuario.Rol = rol;
@@ -81,13 +82,13 @@ public sealed class UsuarioService(IUnitOfWork unidad, IVerificadorPassword pass
     private async Task ExigirAdministradorAsync(int actorId)
     {
         var actor = await Usuarios.GetPorIdConRolAsync(actorId);
-        if (actor?.Activo != true || actor.Rol.Nombre != "Administrador")
+        if (actor?.Activo != true || actor.Rol.Nombre != nameof(RoleType.Administrador))
             throw new BusinessException("Se requiere un administrador activo.", HttpStatusCode.Forbidden);
     }
 
     private async Task ProtegerUltimoAdministradorAsync(Usuario usuario)
     {
-        if (usuario.Activo == true && (await LeerConRolAsync(usuario.Id)).Rol.Nombre == "Administrador"
+        if (usuario.Activo == true && (await LeerConRolAsync(usuario.Id)).Rol.Nombre == nameof(RoleType.Administrador)
             && !await Usuarios.ExisteOtroAdministradorActivoAsync(usuario.Id))
             throw new BusinessException("Debe quedar al menos un administrador activo.", HttpStatusCode.Conflict);
     }

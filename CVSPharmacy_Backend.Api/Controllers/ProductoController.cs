@@ -1,3 +1,4 @@
+using CVSPharmacy_Backend.Core.Enums;
 using CVSPharmacy_Backend.Api.Security;
 using Microsoft.AspNetCore.Authorization;
 using AutoMapper;
@@ -74,7 +75,7 @@ public class ProductoController(
         return Ok(new ApiResponse<ProductoDto>(mapper.Map<ProductoDto>(producto)));
     }
 
-    [Authorize(Roles = "Administrador")]
+    [Authorize(Roles = nameof(RoleType.Administrador))]
     [HttpPatch("{id:int}/status")]
     public async Task<IActionResult> CambiarEstadoProducto(int id, [FromBody] CambiarEstadoProductoDto estadoDto)
     {

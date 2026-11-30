@@ -1,3 +1,4 @@
+using CVSPharmacy_Backend.Core.Enums;
 using CVSPharmacy_Backend.Api.Security;
 using Microsoft.AspNetCore.Authorization;
 using AutoMapper;
@@ -13,7 +14,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CVSPharmacy_Backend.Api.Controllers;
 
-[Authorize(Policy = PermisosFarmacia.PersonalFarmacia, Roles = "Administrador")]
+[Authorize(Policy = PermisosFarmacia.PersonalFarmacia, Roles = nameof(RoleType.Administrador))]
 [ApiController]
 [Route("api/purchase-orders/{id:int}/receptions")]
 public class RecepcionController : ControllerBase
