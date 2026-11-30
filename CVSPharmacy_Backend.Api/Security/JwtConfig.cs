@@ -1,6 +1,7 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Globalization;
 using System.Security.Claims;
+using System.Text;
 using CVSPharmacy_Backend.Core.DTOs.Auth;
 using Microsoft.IdentityModel.Tokens;
 
@@ -13,10 +14,14 @@ public sealed class JwtConfig
     private readonly string _audience;
     private readonly int _minutos;
 
-    public JwtConfig(IConfiguration config)
+    public JwtConfig(IConfiguration config, IHostEnvironment entorno)
     {
-        var clave = Convert.FromBase64String(config["Authentication:SecretKey"]
-            ?? throw new InvalidOperationException("Configure Authentication:SecretKey en Base64."));
+        var secreto = config["Authentication:SecretKey"];
+        if (string.IsNullOrWhiteSpace(secreto))
+            throw new InvalidOperationException("Configure Authentication:SecretKey.");
+        if (!entorno.IsDevelopment() && secreto.StartsWith("SOLO-DESARROLLO-", StringComparison.Ordinal))
+            throw new InvalidOperationException("Configure una clave JWT propia para este entorno.");
+        var clave = Encoding.UTF8.GetBytes(secreto);
         if (clave.Length < 32) throw new InvalidOperationException("La clave JWT requiere al menos 32 bytes.");
         _clave = new SymmetricSecurityKey(clave);
         _issuer = config["Authentication:Issuer"] ?? "CVSPharmacy.Api";
