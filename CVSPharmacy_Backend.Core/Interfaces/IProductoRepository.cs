@@ -1,3 +1,4 @@
+using CVSPharmacy_Backend.Core.CustomEntities;
 using CVSPharmacy_Backend.Core.Dtos.Producto;
 using CVSPharmacy_Backend.Core.Entities;
 
@@ -5,6 +6,8 @@ namespace CVSPharmacy_Backend.Core.Interfaces;
 
 public interface IProductoRepository : IBaseRepository<Producto>
 {
+    Task<bool> ExisteAsync(int id);
+    Task<IEnumerable<LoteFefo>> GetLotesVigentesAsync(int productoId, DateTime hoy);
     Task<List<Producto>> GetProductosAsync(IEnumerable<int> ids);
     Task<Producto?> GetProductoParaActualizarAsync(int id);
 

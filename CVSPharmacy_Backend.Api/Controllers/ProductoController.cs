@@ -19,6 +19,7 @@ public class ProductoController(
     IProductoService productoService,
     IMapper mapper,
     GuardarProductoDtoValidator guardarValidator,
+    LoteFefoQueryFiltersValidator lotesValidator,
     CambiarEstadoProductoDtoValidator estadoValidator) : ControllerBase
 {
     [HttpGet]
@@ -33,6 +34,20 @@ public class ProductoController(
     {
         var producto = await productoService.GetProductoByIdAsync(id);
         return Ok(new ApiResponse<ProductoDto>(mapper.Map<ProductoDto>(producto)));
+    }
+
+    [HttpGet("{id:int}/lots")]
+    public async Task<IActionResult> GetLotesFefo(int id, [FromQuery] LoteFefoQueryFilters filters)
+    {
+        if (!ModelState.IsValid)
+            throw new ValidationException("La cantidad debe ser un entero.", new[]
+            {
+                new FluentValidation.Results.ValidationFailure("Cantidad", "La cantidad debe ser un entero.")
+            });
+
+        await lotesValidator.ValidateAndThrowAsync(filters);
+        var lotes = await productoService.GetLotesFefoAsync(id, filters);
+        return Ok(new ApiResponse<IEnumerable<LoteFefoDto>>(mapper.Map<IEnumerable<LoteFefoDto>>(lotes)));
     }
 
     [HttpGet("low-stock")]

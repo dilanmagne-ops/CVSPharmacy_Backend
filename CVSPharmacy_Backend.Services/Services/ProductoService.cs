@@ -1,3 +1,4 @@
+using CVSPharmacy_Backend.Core.CustomEntities;
 using System.Net;
 using CVSPharmacy_Backend.Core.Entities;
 using CVSPharmacy_Backend.Core.Exceptions;
@@ -29,6 +30,18 @@ public class ProductoService(IUnitOfWork unitOfWork) : IProductoService
     public async Task<Producto> GetProductoByIdAsync(int id)
     {
         return await Productos.GetById(id) ?? throw ProductoNoEncontrado();
+    }
+
+    public async Task<IEnumerable<LoteFefo>> GetLotesFefoAsync(int id, LoteFefoQueryFilters filters)
+    {
+        if (!await Productos.ExisteAsync(id))
+            throw ProductoNoEncontrado();
+
+        var lotes = (await Productos.GetLotesVigentesAsync(id, DateTime.Today)).ToList();
+        if (filters.Cantidad is int cantidad)
+            AsignacionFefo.Distribuir(lotes, id, cantidad, l => l.CantidadDisponible,
+                (lote, asignada) => lote.CantidadAsignada = asignada);
+        return lotes;
     }
 
     public Task<IEnumerable<Producto>> GetProductosStockCriticoAsync()

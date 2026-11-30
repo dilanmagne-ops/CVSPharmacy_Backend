@@ -12,8 +12,9 @@ namespace CVSPharmacy_Backend.Infrastructure.Repositories;
 public class UnitOfWork(FarmaciaDbContext context, IProductoRepository productoRepository,
     IProveedorRepository proveedorRepository, IOrdenCompraRepository ordenCompraRepository,
     IUsuarioRepository usuarioRepository, IRecepcionRepository recepcionRepository,
-    IReportesRepository reportesRepository) : IUnitOfWork
+    ISalidaRepository salidaRepository, IReportesRepository reportesRepository) : IUnitOfWork
 {
+    public ISalidaRepository SalidaRepository { get; } = salidaRepository;
     public IReportesRepository ReportesRepository { get; } = reportesRepository;
 
     public IProductoRepository ProductoRepository { get; } = productoRepository;
@@ -40,7 +41,7 @@ public class UnitOfWork(FarmaciaDbContext context, IProductoRepository productoR
             await transaccion.RollbackAsync();
             context.ChangeTracker.Clear();
             throw new BusinessException(
-                "La orden esta siendo modificada. Intente nuevamente.",
+                "Hay otra operación modificando los registros. Intente nuevamente.",
                 HttpStatusCode.Conflict);
         }
         catch (DbUpdateException ex)
@@ -49,7 +50,7 @@ public class UnitOfWork(FarmaciaDbContext context, IProductoRepository productoR
             await transaccion.RollbackAsync();
             context.ChangeTracker.Clear();
             throw new BusinessException(
-                "La orden esta siendo modificada. Intente nuevamente.",
+                "Hay otra operación modificando los registros. Intente nuevamente.",
                 HttpStatusCode.Conflict);
         }
         catch
