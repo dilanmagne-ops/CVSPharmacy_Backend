@@ -54,6 +54,7 @@ namespace CVSPharmacy_Backend
             builder.Services.AddScoped<ISalidaRepository, SalidaRepository>();
             builder.Services.AddScoped<ISalidaService, SalidaService>();
             builder.Services.AddScoped<RegistrarSalidaValidator>();
+            builder.Services.AddScoped<SalidaQueryFiltersValidator>();
             builder.Services.AddScoped<IRecepcionRepository, RecepcionRepository>();
             builder.Services.AddScoped<IRecepcionService, RecepcionService>();
             #endregion
