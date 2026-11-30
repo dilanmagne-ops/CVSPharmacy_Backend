@@ -15,7 +15,7 @@ namespace CVSPharmacy_Backend.Api.Controllers;
 
 [ApiController]
 [Route("api/auth")]
-public sealed class AuthController(IAuthService service, LoginDtoValidator validator, IMapper mapper, JwtConfig jwt) : ControllerBase
+public sealed class TokenController(ISecurityService service, LoginDtoValidator validator, IMapper mapper, JwtConfig jwt) : ControllerBase
 {
     [AllowAnonymous]
     [HttpPost("login")]

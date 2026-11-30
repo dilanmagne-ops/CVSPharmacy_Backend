@@ -1,3 +1,4 @@
+using CVSPharmacy_Backend.Core.Enums;
 using CVSPharmacy_Backend.Api.Security;
 using Microsoft.AspNetCore.Authorization;
 using AutoMapper;
@@ -91,7 +92,7 @@ namespace CVSPharmacy_Backend.Api.Controllers
         }
 
         // PATCH: api/purchase-orders/{id}/issue
-        [Authorize(Roles = "Administrador")]
+        [Authorize(Roles = nameof(RoleType.Administrador))]
         [HttpPatch("{id:int}/issue")]
         public async Task<IActionResult> EmitirOrden(int id)
         {
@@ -100,7 +101,7 @@ namespace CVSPharmacy_Backend.Api.Controllers
         }
 
         // PATCH: api/purchase-orders/{id}/cancel
-        [Authorize(Roles = "Administrador")]
+        [Authorize(Roles = nameof(RoleType.Administrador))]
         [HttpPatch("{id:int}/cancel")]
         public async Task<IActionResult> CancelarOrden(int id)
         {

@@ -41,7 +41,7 @@ namespace CVSPharmacy_Backend
             builder.Services.AddScoped<IReportesService, ReportesService>();
             builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
             builder.Services.AddSingleton<IVerificadorPassword, VerificadorPassword>();
-            builder.Services.AddScoped<IAuthService, AuthService>();
+            builder.Services.AddScoped<ISecurityService, SecurityService>();
             builder.Services.AddScoped<IUsuarioService, UsuarioService>();
             builder.Services.AddScoped<CrearUsuarioValidator>();
             builder.Services.AddScoped<EditarUsuarioValidator>();

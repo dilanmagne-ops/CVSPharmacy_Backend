@@ -1,3 +1,4 @@
+using CVSPharmacy_Backend.Core.Enums;
 using System.IdentityModel.Tokens.Jwt;
 using System.Net;
 using System.Security.Claims;
@@ -15,7 +16,7 @@ public static class PermisosFarmacia
     {
         servicios.AddAuthorization(options => options.AddPolicy(PersonalFarmacia, policy =>
             policy.RequireAuthenticatedUser()
-                .RequireRole("Administrador", "Operador")
+                .RequireRole(nameof(RoleType.Administrador), nameof(RoleType.Operador))
                 .AddRequirements(new CuentaVigente())));
         servicios.AddScoped<IAuthorizationHandler, VerificarCuentaVigente>();
     }
@@ -27,7 +28,7 @@ public static class PermisosFarmacia
 
 internal sealed class CuentaVigente : IAuthorizationRequirement { }
 
-internal sealed class VerificarCuentaVigente(IAuthService autenticacion) : AuthorizationHandler<CuentaVigente>
+internal sealed class VerificarCuentaVigente(ISecurityService autenticacion) : AuthorizationHandler<CuentaVigente>
 {
     protected override async Task HandleRequirementAsync(AuthorizationHandlerContext context, CuentaVigente requisito)
     {

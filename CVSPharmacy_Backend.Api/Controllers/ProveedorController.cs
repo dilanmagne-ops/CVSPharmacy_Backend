@@ -1,3 +1,4 @@
+using CVSPharmacy_Backend.Core.Enums;
 using CVSPharmacy_Backend.Api.Security;
 using Microsoft.AspNetCore.Authorization;
 using AutoMapper;
@@ -48,7 +49,7 @@ public sealed class ProveedorController(IProveedorService proveedorService, IMap
         return Ok(Respuesta(await proveedorService.UpdateAsync(id, cambios)));
     }
 
-    [Authorize(Roles = "Administrador")]
+    [Authorize(Roles = nameof(RoleType.Administrador))]
     [HttpPatch("{id:int}/status")]
     public async Task<IActionResult> ChangeStatus(int id, [FromBody] CambiarEstadoProveedorDto? estadoDto)
     {

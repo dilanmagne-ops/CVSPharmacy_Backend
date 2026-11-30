@@ -6,7 +6,7 @@ using CVSPharmacy_Backend.Services.Interfaces;
 
 namespace CVSPharmacy_Backend.Services.Services;
 
-public sealed class AuthService(IUnitOfWork unitOfWork, IVerificadorPassword verificador) : IAuthService
+public sealed class SecurityService(IUnitOfWork unitOfWork, IVerificadorPassword verificador) : ISecurityService
 {
     public async Task<Usuario> AutenticarAsync(string email, string password)
     {

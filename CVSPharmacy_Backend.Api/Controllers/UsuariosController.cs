@@ -1,3 +1,4 @@
+using CVSPharmacy_Backend.Core.Enums;
 using System.IdentityModel.Tokens.Jwt;
 using System.Net;
 using AutoMapper;
@@ -13,7 +14,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CVSPharmacy_Backend.Api.Controllers;
 
-[Authorize(Roles = "Administrador")]
+[Authorize(Roles = nameof(RoleType.Administrador))]
 [ApiController]
 [Route("api/users")]
 public sealed class UsuariosController(IUsuarioService usuarios, IMapper mapper,
