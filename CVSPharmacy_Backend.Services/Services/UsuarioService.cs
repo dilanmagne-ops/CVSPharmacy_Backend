@@ -1,5 +1,5 @@
 using System.Net;
-using CVSPharmacy_Backend.Core.Dtos.Usuario;
+using CVSPharmacy_Backend.Core.DTOs.Usuario;
 using CVSPharmacy_Backend.Core.Entities;
 using CVSPharmacy_Backend.Core.Exceptions;
 using CVSPharmacy_Backend.Core.Interfaces;

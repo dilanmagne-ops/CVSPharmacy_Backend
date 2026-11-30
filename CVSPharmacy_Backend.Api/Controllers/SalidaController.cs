@@ -1,7 +1,7 @@
 using AutoMapper;
 using CVSPharmacy_Backend.Api.Response;
 using CVSPharmacy_Backend.Api.Security;
-using CVSPharmacy_Backend.Core.Dtos.Salida;
+using CVSPharmacy_Backend.Core.DTOs.Salida;
 using CVSPharmacy_Backend.Core.Exceptions;
 using CVSPharmacy_Backend.Services.Interfaces;
 using CVSPharmacy_Backend.Services.Validators.Salida;

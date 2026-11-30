@@ -1,4 +1,4 @@
-using CVSPharmacy_Backend.Core.Dtos.Salida;
+using CVSPharmacy_Backend.Core.DTOs.Salida;
 using CVSPharmacy_Backend.Core.CustomEntities;
 using CVSPharmacy_Backend.Core.Entities;
 using CVSPharmacy_Backend.Core.QueryFilters;

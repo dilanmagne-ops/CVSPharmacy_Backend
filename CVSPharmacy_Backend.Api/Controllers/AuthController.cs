@@ -2,7 +2,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Net;
 using CVSPharmacy_Backend.Api.Response;
 using CVSPharmacy_Backend.Api.Security;
-using CVSPharmacy_Backend.Core.Dtos.Auth;
+using CVSPharmacy_Backend.Core.DTOs.Auth;
 using AutoMapper;
 using CVSPharmacy_Backend.Core.Exceptions;
 using CVSPharmacy_Backend.Services.Interfaces;

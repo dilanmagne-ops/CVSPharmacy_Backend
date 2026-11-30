@@ -1,4 +1,4 @@
-using CVSPharmacy_Backend.Core.Dtos.Usuario;
+using CVSPharmacy_Backend.Core.DTOs.Usuario;
 using CVSPharmacy_Backend.Core.Entities;
 
 namespace CVSPharmacy_Backend.Services.Interfaces;

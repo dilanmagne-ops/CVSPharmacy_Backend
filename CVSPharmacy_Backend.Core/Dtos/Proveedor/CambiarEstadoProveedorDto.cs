@@ -1,4 +1,4 @@
-namespace CVSPharmacy_Backend.Core.Dtos.Proveedor;
+namespace CVSPharmacy_Backend.Core.DTOs.Proveedor;
 
 public sealed class CambiarEstadoProveedorDto
 {

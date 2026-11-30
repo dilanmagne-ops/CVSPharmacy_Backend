@@ -1,4 +1,4 @@
-using CVSPharmacy_Backend.Core.Dtos.Salida;
+using CVSPharmacy_Backend.Core.DTOs.Salida;
 using FluentValidation;
 
 namespace CVSPharmacy_Backend.Services.Validators.Salida;

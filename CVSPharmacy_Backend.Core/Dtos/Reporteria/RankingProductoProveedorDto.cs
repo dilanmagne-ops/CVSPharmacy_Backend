@@ -1,4 +1,4 @@
-namespace CVSPharmacy_Backend.Core.Dtos.Reporteria;
+namespace CVSPharmacy_Backend.Core.DTOs.Reporteria;
 
 public sealed class RankingProductoProveedorDto
 {

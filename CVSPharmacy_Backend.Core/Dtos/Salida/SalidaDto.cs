@@ -1,4 +1,4 @@
-namespace CVSPharmacy_Backend.Core.Dtos.Salida;
+namespace CVSPharmacy_Backend.Core.DTOs.Salida;
 
 public class SalidaDto
 {

@@ -1,5 +1,5 @@
 using AutoMapper;
-using CVSPharmacy_Backend.Core.Dtos.OrdenCompra;
+using CVSPharmacy_Backend.Core.DTOs.OrdenCompra;
 using CVSPharmacy_Backend.Core.Entities;
 
 namespace CVSPharmacy_Backend.Infrastructure.Mappings;

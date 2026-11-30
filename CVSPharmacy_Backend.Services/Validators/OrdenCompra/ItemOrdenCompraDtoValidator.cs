@@ -1,4 +1,4 @@
-﻿using CVSPharmacy_Backend.Core.Dtos.OrdenCompra;
+﻿using CVSPharmacy_Backend.Core.DTOs.OrdenCompra;
 using FluentValidation;
 
 namespace CVSPharmacy_Backend.Services.Validators.OrdenCompra;
