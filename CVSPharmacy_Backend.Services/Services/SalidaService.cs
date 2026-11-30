@@ -1,5 +1,8 @@
 using CVSPharmacy_Backend.Core.Dtos.Salida;
 using CVSPharmacy_Backend.Core.Entities;
+using CVSPharmacy_Backend.Core.CustomEntities;
+using CVSPharmacy_Backend.Core.Exceptions;
+using System.Net;
 using CVSPharmacy_Backend.Core.Interfaces;
 using CVSPharmacy_Backend.Core.QueryFilters;
 using CVSPharmacy_Backend.Services.Interfaces;
@@ -8,6 +11,13 @@ namespace CVSPharmacy_Backend.Services.Services;
 
 public class SalidaService(IUnitOfWork unitOfWork, IProductoService productos) : ISalidaService
 {
+    public Task<IEnumerable<ResumenSalida>> GetHistorialAsync(SalidaQueryFilters filtros) =>
+        unitOfWork.SalidaRepository.GetHistorialAsync(filtros);
+
+    public async Task<SalidasInventario> GetDetalleAsync(int id) =>
+        await unitOfWork.SalidaRepository.GetDetalleAsync(id)
+        ?? throw new BusinessException("Salida de inventario no encontrada.", HttpStatusCode.NotFound);
+
     public async Task<SalidasInventario> RegistrarAsync(RegistrarSalidaDto solicitud, int usuarioId)
     {
         var items = solicitud.Productos.OrderBy(p => p.ProductoId).ToList();
