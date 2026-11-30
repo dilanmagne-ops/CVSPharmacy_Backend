@@ -39,7 +39,6 @@ public class SalidaService(IUnitOfWork unitOfWork, IProductoService productos) :
                     (lote, cantidad) =>
                     {
                         if (cantidad == 0) return;
-                        lote.CantidadDisponible -= cantidad;
                         salida.DetalleSalida.Add(new DetalleSalida { Lote = lote, LoteId = lote.Id, Cantidad = cantidad });
                     }, bajoBloqueo: true);
             }
