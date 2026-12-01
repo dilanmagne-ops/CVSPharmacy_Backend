@@ -14,4 +14,6 @@ public interface IProductoRepository : IBaseRepository<Producto>
     Task<Producto?> GetProductoByCodigoAsync(string codigo);
 
     Task<IEnumerable<Producto>> GetProductosStockCriticoAsync();
+    Task<IEnumerable<LoteVencido>> GetLotesVencidosAsync();
+
 }

@@ -83,5 +83,9 @@ namespace CVSPharmacy_Backend.Infrastructure.Repositories
 
             return productos;
         }
+        public Task<IEnumerable<LoteVencido>> GetLotesVencidosAsync()
+        {
+            return _dapper.QueryAsync<LoteVencido>(Queries.Lotes.VencidosConStock);
+        }
     }
 }
