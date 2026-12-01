@@ -43,7 +43,10 @@ public class ProductoService(IUnitOfWork unitOfWork) : IProductoService
                 (lote, asignada) => lote.CantidadAsignada = asignada);
         return lotes;
     }
-
+    public Task<IEnumerable<LoteVencido>> GetLotesVencidosAsync()
+    {
+        return Productos.GetLotesVencidosAsync();
+    }
     public Task<IEnumerable<Producto>> GetProductosStockCriticoAsync()
     {
         return Productos.GetProductosStockCriticoAsync();
@@ -100,6 +103,7 @@ public class ProductoService(IUnitOfWork unitOfWork) : IProductoService
             throw new BusinessException(mensajeConflicto, HttpStatusCode.Conflict);
         }
     }
+
 
     private static BusinessException ProductoNoEncontrado() =>
         new("Producto no encontrado.", HttpStatusCode.NotFound);

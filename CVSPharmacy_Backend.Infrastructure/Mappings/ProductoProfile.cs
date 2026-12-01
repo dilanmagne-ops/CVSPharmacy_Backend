@@ -12,6 +12,11 @@ namespace CVSPharmacy_Backend.Infrastructure.Mappings
             CreateMap<LoteFefo, LoteFefoDto>()
                 .ForMember(d => d.FechaVencimiento,
                     opt => opt.MapFrom(l => DateOnly.FromDateTime(l.FechaVencimiento)));
+            CreateMap<LoteVencido, LoteVencidoDto>()
+    .ForMember(d => d.LoteId,
+        opt => opt.MapFrom(l => l.id))
+    .ForMember(d => d.FechaVencimiento,
+        opt => opt.MapFrom(l => DateOnly.FromDateTime(l.FechaVencimiento)));
 
             // Entidad -> DTO de lectura
             //Utilizacion Consultas GET
