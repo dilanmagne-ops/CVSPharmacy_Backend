@@ -1,0 +1,1066 @@
+{
+  "info": {
+    "_postman_id": "647eb7d6-147f-4931-afba-3a96d06d10c8",
+    "name": "CVSPharmacy's Collection",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54445276",
+    "_collection_link": "https://go.postman.co/collection/54445276-647eb7d6-147f-4931-afba-3a96d06d10c8?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "ConsultarTablaProductos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7257/api/products",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CrearNuevoProducto",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_00jy}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"codigo\": \"MED-00100\",\r\n    \"nombre\": \"Paracetamol 5000 mg\",\r\n    \"principioActivo\": \"Paracetamol\",\r\n    \"presentacion\": \"Caja x 30\",\r\n    \"unidadMedida\": \"Tabletas\",\r\n    \"precioVenta\": 0,\r\n    \"stockMinimo\": 40\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7257/api/products",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "BuscarProductoPorId",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7257/api/products/8",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "products",
+            "8"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ConsultarProductosSinStock",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7257/api/products/low-stock",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "products",
+            "low-stock"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "EditarProductoPorId",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_00jy}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"codigo\": \"MED-000324\",\r\n  \"nombre\": \"Paracetamol 250 mg\",\r\n  \"principioActivo\": \"Paracetamol\",\r\n  \"presentacion\": \"Caja x 50\",\r\n  \"unidadMedida\": \"Tabletas\",\r\n  \"precioVenta\": 15.88,\r\n  \"stockMinimo\": 30\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7257/api/products/8",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "products",
+            "8"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CambiarEstadodeProducto",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_00jy}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"activo\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7257/api/products/8/status",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "products",
+            "8",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ConsultarTablaProveedores",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0egt}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7257/api/suppliers",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "suppliers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ConsultarProveedoresPorId",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7257/api/suppliers/1",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "suppliers",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CrearProveedor",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0egt}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nit\": \"123456788\",\r\n  \"razonSocial\": \"Distribuidora del Valle2\",\r\n  \"contacto\": \"Ana2 López\",\r\n  \"telefono\": \"70012347\",\r\n  \"email\": \"pedidos@andina.example\",\r\n  \"direccion\": \"Av. América 450, Cochabamba\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7257/api/suppliers",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "suppliers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ActualizarProveedor",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0egt}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"nit\": \"9876543210\",\r\n    \"razonSocial\": \"Distribuidora Farmaceutica Andina CKT\",\r\n    \"contacto\": \"Ana Rojas\",\r\n    \"telefono\": \"77999888\",\r\n    \"email\": \"administracion@andina.test\",\r\n    \"direccion\": \"Av. Blanco Galindo, Cochabamba\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7257/api/suppliers/1",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "suppliers",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DesactivarProveedor",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0egt}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"activo\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7257/api/suppliers/1/status",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "suppliers",
+            "1",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ConsultarTablaOrdenesDeCompra",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"proveedorId\": 1,\r\n  \"observaciones\": \"Compra inicial para reabastecimiento.\",\r\n  \"items\": [\r\n    {\r\n      \"productoId\": 1,\r\n      \"cantidadSolicitada\": 50,\r\n      \"precioUnitario\": 12.50\r\n    }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7257/api/purchase-orders",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "purchase-orders"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CrearOrdenDeCompra",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0egt}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"proveedorId\": 1,\r\n  \"observaciones\": \"Compra inicial para reabastecimiento.\",\r\n  \"items\": [\r\n    {\r\n      \"productoId\": 1,\r\n      \"cantidadSolicitada\": 30,\r\n      \"precioUnitario\": 5.50\r\n    }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7257/api/purchase-orders",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "purchase-orders"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ConsultarOrdenCompraporId",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0egt}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7257/api/purchase-orders/1",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "purchase-orders",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "EditarOrdenCompraPorId",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0egt}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"proveedorId\": 1,\r\n  \"observaciones\": \"Actualizacion de cantidades y precio de compra.\",\r\n  \"items\": [\r\n    {\r\n      \"productoId\": 1,\r\n      \"cantidadSolicitada\": 12,\r\n      \"precioUnitario\": 1.60\r\n    }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7257/api/purchase-orders/3",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "purchase-orders",
+            "3"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "EmitirOrden",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0egt}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7257/api/purchase-orders/3/issue",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "purchase-orders",
+            "3",
+            "issue"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CancelarOrden",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7257/api/purchase-orders/1/cancel",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "purchase-orders",
+            "1",
+            "cancel"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "LogInCasodeUso1",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"pruebas@farmacia.test\",\r\n    \"password\": \"Demo6-a057a946ef9742\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7257/api/auth/login",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "AUTENTICACIONCasodeUso2",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0no5}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7257/api/auth/me",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "auth",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "AdministradorRegistrarCuentaNueva",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_00jy}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nombreCompleto\": \"Operador Prueba2\",\r\n  \"email\": \"operador7a@farmacia.test\",\r\n  \"password\": \"Miclave123123\",\r\n  \"rol\": \"Operador\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7257/api/users",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "AdministradorEditarUsuario",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0u4b}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"id\": 1,\r\n    \"nombreCompleto\": \"Administrador de pruebas 0\",\r\n    \"email\": \"pruebas@farmacia.test\",\r\n    \"rol\": \"Administrador\",\r\n    \"activo\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7257/api/users/1",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "users",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CrearRecepciondeOrdendecompra",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0egt}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nroRemision\": \"REM-ANEXO-001\",\r\n  \"observaciones\": \"Primera entrega de 5 unidades\",\r\n  \"items\": [\r\n    {\r\n      \"productoId\": 1,\r\n      \"cantidad\": 7,\r\n      \"numeroLote\": \"ANEXO-B\",\r\n      \"fechaVencimiento\": \"2028-06-30\"\r\n    }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7257/api/purchase-orders/3/receptions",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "purchase-orders",
+            "3",
+            "receptions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DAPPER1:rankingdevuelvehastatresproductosporproveedor.",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0egt}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7257/api/reportes/dapper/ranking-productos-por-proveedor",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "reportes",
+            "dapper",
+            "ranking-productos-por-proveedor"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "FefoConsultarLotesNoVencidosDeProducto",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0egt}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7257/api/products/1/lots",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "products",
+            "1",
+            "lots"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PublicarSalidaDeProductoEnInventario",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0no5}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"motivo\": \"Venta\",\r\n  \"observaciones\": \"Prueba FEFO del Anexo D\",\r\n  \"productos\": [\r\n    {\r\n      \"productoId\": 1,\r\n      \"cantidad\": 3\r\n    }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7257/api/stock-outputs",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "stock-outputs"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ConsultarTodasLasSalidasdeProducto",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0no5}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7257/api/stock-outputs",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "stock-outputs"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "EmitirLotesVencidosParaRetirarlosDelInventario",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7257/api/expiration-writeoff-requests/bulk",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "expiration-writeoff-requests",
+            "bulk"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ConsultarTodoslosLotesExpirados",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7257/api/lotes/expired",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "lotes",
+            "expired"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ConsultartodaslasSalidasDeunProductoEspecifico",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0no5}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7257/api/stock-outputs/5",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "stock-outputs",
+            "5"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "AprobarSalidadeLotePorVencimiento",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7257/api/expiration-writeoff-requests/bulk/approve",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "expiration-writeoff-requests",
+            "bulk",
+            "approve"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "https://localhost:7257/api/purchase-orders/3/receptions",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0egt}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7257/api/purchase-orders/3/receptions",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7257",
+          "path": [
+            "api",
+            "purchase-orders",
+            "3",
+            "receptions"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_12a8",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0u4b",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0egt",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0no5",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_00jy",
+      "secret": true
+    }
+  ]
+}
